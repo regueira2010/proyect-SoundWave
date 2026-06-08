@@ -1,0 +1,140 @@
+<!-- Navegación y Botón de Volver -->
+<div class="row mb-3">
+  <div class="col-12">
+    <a href="/" class="btn btn-sm btn-outline-secondary">
+      <i class="fas fa-arrow-left me-1"></i>Volver al Inicio
+    </a>
+  </div>
+</div>
+
+<!-- Ficha de Información del Artista -->
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm bg-dark text-white">
+      <div class="card-body p-4 p-md-5">
+        <div class="row align-items-center">
+          <div class="col-md-3 text-center mb-3 mb-md-0">
+            {{#if artista.imagen}}
+              <img src="/{{artista.imagen}}" alt="{{artista.nombre}}" class="img-fluid rounded-circle shadow-lg" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid white;">
+            {{else}}
+              <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mx-auto" style="width: 150px; height: 150px;">
+                <i class="fas fa-microphone-alt fa-4x text-white"></i>
+              </div>
+            {{/if}}
+          </div>
+          
+          <div class="col-md-6 text-center text-md-start">
+            <span class="badge bg-primary mb-2 px-3 py-2 text-uppercase letter-spacing">
+              <i class="fas fa-music me-1"></i>Artista
+            </span>
+            <h1 class="display-4 fw-bold mb-3">{{artista.nombre}}</h1>
+            
+            <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2 mb-4">
+              <span class="badge bg-secondary fs-6 px-3 py-2">
+                <i class="fas fa-tags me-2"></i>{{artista.genero}}
+              </span>
+              <span class="badge bg-light text-dark border fs-6 px-3 py-2">
+                <i class="fas fa-globe-americas me-2 text-muted"></i>{{artista.pais}}
+              </span>
+              <span class="badge bg-info text-dark fs-6 px-3 py-2">
+                <i class="fas fa-clock me-2"></i>Duración Total: {{duracionTotal}}
+              </span>
+              <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                <i class="fas fa-list-ul me-2"></i>{{#if artista.canciones}}{{artista.canciones.length}}{{else}}0{{/if}} canciones
+              </span>
+            </div>
+          </div>
+          
+          <div class="col-md-3 text-center text-md-end mt-3 mt-md-0">
+            <div class="d-grid gap-2 d-md-block">
+              <a href="/artista/{{artista.id}}/editar" class="btn btn-warning me-md-2">
+                <i class="fas fa-edit me-1"></i>Editar
+              </a>
+              <form action="/artista/{{artista.id}}/eliminar" method="POST" class="d-inline m-0" onsubmit="return confirm('¿Estás seguro de que deseas eliminar al artista {{artista.nombre}}? Esta acción eliminará permanentemente todas sus canciones.');">
+                <button type="submit" class="btn btn-danger">
+                  <i class="fas fa-trash-alt me-1"></i>Eliminar
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom-0">
+        <h3 class="fw-bold text-dark mb-0"><i class="fas fa-list text-primary me-2"></i>Catálogo de Canciones</h3>
+        <a href="/artista/{{artista.id}}/cancion/nueva" class="btn btn-success">
+          <i class="fas fa-plus me-1"></i>Agregar Canción
+        </a>
+      </div>
+      
+      <div class="card-body p-0">
+        {{#if artista.canciones.length}}
+          <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle mb-0 text-nowrap">
+              <thead class="table-dark">
+                <tr>
+                  <th scope="col" class="ps-4" style="width: 5%">#</th>
+                  <th scope="col" style="width: 35%">Título</th>
+                  <th scope="col" style="width: 25%">Álbum</th>
+                  <th scope="col" style="width: 15%"><i class="fas fa-clock me-1"></i>Duración</th>
+                  <th scope="col" style="width: 10%"><i class="fas fa-play me-1 text-muted"></i>Plays</th>
+                  <th scope="col" class="text-end pe-4" style="width: 10%">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="canciones-tbody">
+                {{#each artista.canciones}}
+                  <tr>
+                    <td class="row-number-cell fw-bold ps-4 text-secondary">{{@index}}</td>
+                    <td>
+                      <span class="fw-bold text-dark">{{titulo}}</span>
+                    </td>
+                    <td class="text-muted">{{album}}</td>
+                    <td>
+                      <span class="duration-formatter" data-seconds="{{duracion}}">
+                        {{duracion}} seg
+                      </span>
+                    </td>
+                    <td>
+                      <span class="badge bg-light text-dark border py-2 px-3 fw-bold">
+                        <i class="fas fa-play text-primary me-1"></i>
+                        <span class="play-counter-{{id}}">{{reproducciones}}</span>
+                      </span>
+                    </td>
+                    <td class="text-end pe-4">
+                      <div class="d-inline-flex gap-2">
+                        <button class="btn btn-sm btn-success btn-reproducir" data-cancion-id="{{id}}" title="Reproducir">
+                          <i class="fas fa-play me-1"></i>Reproducir
+                        </button>
+                        <form action="/cancion/{{id}}/eliminar" method="POST" class="d-inline m-0" onsubmit="return confirm('¿Estás seguro de que deseas eliminar la canción: {{titulo}}?');">
+                          <button type="submit" class="btn btn-sm btn-outline-danger" title="Eliminar Canción">
+                            <i class="fas fa-trash-alt"></i>
+                          </button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                {{/each}}
+              </tbody>
+            </table>
+          </div>
+        {{else}}
+          <div class="text-center py-5 text-muted border-top">
+            <i class="fas fa-music fa-3x mb-3 text-secondary"></i>
+            <h5 class="fw-bold text-secondary">Este artista aún no tiene canciones</h5>
+            <p class="mb-0">Haz clic en "Agregar Canción" para comenzar a poblar su catálogo musical.</p>
+            <a href="/artista/{{artista.id}}/cancion/nueva" class="btn btn-success btn-sm mt-3">
+              <i class="fas fa-plus me-1"></i>Agregar Primera Canción
+            </a>
+          </div>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/artistaDetalle.js"></script>
