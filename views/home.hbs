@@ -1,0 +1,111 @@
+<!-- Título e Introducción -->
+<div class="row mb-4">
+  <div class="col-12 text-center text-md-start">
+    <h1 class="display-5 fw-bold text-dark"><i class="fas fa-wave-square text-primary me-2"></i>SoundWave</h1>
+    <p class="lead text-muted">Explora tus artistas favoritos, sus álbumes y sus canciones más populares.</p>
+  </div>
+</div>
+
+<!-- Barra de Filtros -->
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="card border-0 shadow-sm bg-light">
+      <div class="card-body py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center">
+          <i class="fas fa-filter text-primary me-2"></i>
+          <h6 class="mb-0 fw-bold text-secondary">Filtrar por Género</h6>
+        </div>
+        <form action="/" method="GET" class="d-flex align-items-center gap-2 mb-0 flex-grow-1 flex-md-grow-0" style="max-width: 400px;">
+          <select name="genero" id="generoSelect" class="form-select form-select-sm" data-seleccionado="{{generoSeleccionado}}" onchange="this.form.submit()">
+            <option value="">Todos los géneros</option>
+            {{#each generos}}
+              <option value="{{this}}">{{this}}</option>
+            {{/each}}
+          </select>
+          {{#if generoSeleccionado}}
+            <a href="/" class="btn btn-sm btn-outline-secondary text-nowrap">
+              <i class="fas fa-times me-1"></i>Limpiar
+            </a>
+          {{/if}}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contenido Principal -->
+<div class="row g-4">
+  <!-- Barra Lateral -->
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-dark text-white py-3 d-flex align-items-center justify-content-between">
+        <h5 class="card-title mb-0 fw-bold">
+          <i class="fas fa-chart-line text-warning me-2"></i>Top 10 Canciones
+        </h5>
+        <span class="badge bg-danger">Hits</span>
+      </div>
+      
+      {{#if topCanciones.length}}
+        <ol class="list-group list-group-numbered list-group-flush">
+          {{#each topCanciones}}
+            <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+              <div class="ms-2 me-auto min-w-0 text-truncate">
+                <div class="fw-bold text-dark text-truncate" title="{{titulo}}">{{titulo}}</div>
+                <small class="text-muted d-block text-truncate">
+                  <i class="fas fa-user me-1"></i>{{artista.nombre}}
+                </small>
+              </div>
+              <div class="d-flex align-items-center gap-2 ms-2">
+                <span class="badge bg-light text-dark border rounded-pill py-2 px-3">
+                  <i class="fas fa-play text-primary me-1"></i>
+                  <span class="play-counter-{{id}} fw-bold">{{reproducciones}}</span>
+                </span>
+                <button class="btn btn-sm btn-outline-success btn-reproducir rounded-circle p-0 d-flex align-items-center justify-content-center" data-cancion-id="{{id}}" style="width: 32px; height: 32px;" title="Reproducir">
+                  <i class="fas fa-play"></i>
+                </button>
+              </div>
+            </li>
+          {{/each}}
+        </ol>
+      {{else}}
+        <div class="card-body text-center py-4 text-muted">
+          <i class="fas fa-compact-disc fa-2x mb-2"></i>
+          <p class="mb-0">Aún no hay canciones registradas.</p>
+        </div>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Artistas -->
+  <div class="col-lg-8">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="fw-bold text-dark mb-0">Artistas</h3>
+      <a href="/artista/nuevo" class="btn btn-sm btn-primary">
+        <i class="fas fa-user-plus me-1"></i>Nuevo Artista
+      </a>
+    </div>
+
+    {{#if artistas.length}}
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        {{#each artistas}}
+          <div class="col">
+            {{> artistaCard}}
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <div class="card border-0 shadow-sm text-center py-5">
+        <div class="card-body">
+          <i class="fas fa-users-slash fa-3x text-muted mb-3"></i>
+          <h5 class="fw-bold text-secondary">No se encontraron artistas</h5>
+          <p class="text-muted">No hay artistas registrados{{#if generoSeleccionado}} para el género "{{generoSeleccionado}}"{{/if}}.</p>
+          <a href="/artista/nuevo" class="btn btn-primary btn-sm mt-2">
+            <i class="fas fa-plus me-1"></i>Agregar Primer Artista
+          </a>
+        </div>
+      </div>
+    {{/if}}
+  </div>
+</div>
+
+<script src="/js/home.js"></script>
